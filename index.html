@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>題箋軸木簡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+    <script type="module" src="viewer.js"></script>
+    <script src="quiz.js" defer></script>
+    <script src="steps.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header class="hero">
+            <h1><ruby>題箋軸木簡<rt>だいせんじくもっかん</rt></ruby></h1>
+        </header>
+
+        <!-- 3つの画面を切りかえるタブ（いつでも自由に行き来できる） -->
+        <nav class="steps" role="tablist" aria-label="画面のきりかえ">
+            <button role="tab" id="tab-0" aria-controls="panel-0" data-step="0"><span class="n"
+                    aria-hidden="true">1</span><span>3Dで見る</button>
+            <button role="tab" id="tab-1" aria-controls="panel-1" data-step="1"><span class="n"
+                    aria-hidden="true">2</span><span><ruby>説明を読む</span></button>
+            <button role="tab" id="tab-2" aria-controls="panel-2" data-step="2"><span class="n"
+                    aria-hidden="true">3</span><span>クイズ</span></button>
+        </nav>
+
+        <!-- ① 3Dモデル（タイトルとモデルだけ・枠なし） -->
+        <div class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" tabindex="-1">
+            <div class="gallery solo">
+                <div class="stage">
+                    <div id="app" role="img" aria-label="題箋軸木簡の3Dモデル。ドラッグして回せます"></div>
+                    <p class="spin-hint" id="spin-hint">ドラッグして、ぐるぐる回してみてね</p>
+                </div>
+                <p class="note">
+                    ※撮影環境やデータの後処理により、色味・形状等に実物との差異があります。
+                </p>
+            </div>
+        </div>
+
+        <!-- ② 説明 -->
+        <div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="-1" hidden>
+            <p class="intro"><mark><ruby>国指定重要文化財<rt>くにしていじゅうようぶんかざい</rt></ruby></mark><br>
+                <ruby>国守館跡<rt>くにのかみのたちあと</rt>
+                </ruby>を裏付ける資料
+            </p>
+
+            <!-- 写真 -->
+            <div class="gallery solo">
+                <figure>
+                    <img src="daisenjiku.PNG" alt="題箋軸木簡の写真">
+                    <figcaption>写真</figcaption>
+                </figure>
+            </div>
+
+            <!-- 基本情報（吹き出し風のカード） -->
+            <dl class="facts">
+                <dt><span aria-hidden="true">🕰</span> 年代</dt>
+                <dd>10世紀前葉（901年〜930年代頃）</dd>
+                <dt><span aria-hidden="true">📍</span> 出土地</dt>
+                <dd><ruby>山王遺跡<rt>さんのういせき</rt></ruby><ruby>千刈田<rt>ちかりだ</rt></ruby>地区（<ruby>特別史跡<rt>とくべつしせき</rt>
+                    </ruby><ruby>多賀城跡附寺跡<rt>たがじょうあとつけたりてらあと</rt></ruby>）<br>
+                    <button type="button" class="go-map" data-goto="map"><span aria-hidden="true"></span> <ruby>地図<rt>ちず
+                            </rt></ruby>で見る ›</button>
+                </dd>
+                <dt><span aria-hidden="true">🏛</span> 所蔵</dt>
+                <dd>多賀城市教育委員会</dd>
+            </dl>
+
+            <section class="card">
+                <h2><ruby>題箋軸<rt>だいせんじく</rt></ruby>とは</h2>
+                <p class="lead"><b><ruby>題箋軸<rt>だいせんじく</rt></ruby></b>は、<mark>見出し（<ruby>題箋<rt>だいせん</rt>
+                        </ruby>）の部分を外側に作り出した巻物の<ruby>軸<rt>じく</rt></ruby></mark>です。本資料はその<ruby>題箋<rt>だいせん</rt>
+                    </ruby>部分にあたります。</p>
+                <figure class="diagram">
+                    <svg viewBox="0 0 450 560" role="img" aria-label="巻物の軸の先に、題箋がつばのように飛び出している様子のイラスト">
+                        <defs>
+                            <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#eee1bf" />
+                                <stop offset=".4" stop-color="#fcf7e8" />
+                                <stop offset=".78" stop-color="#f1e6c8" />
+                                <stop offset="1" stop-color="#dccba0" />
+                            </linearGradient>
+                            <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#e8b878" />
+                                <stop offset="1" stop-color="#c88e48" />
+                            </linearGradient>
+                            <linearGradient id="rodG" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#d9a35b" />
+                                <stop offset=".5" stop-color="#eec58a" />
+                                <stop offset="1" stop-color="#b87b38" />
+                            </linearGradient>
+                        </defs>
+
+                        <g transform="translate(165 300) rotate(-15)">
+                            <!-- 巻物（紙）と、上下の切り口（巻いた紙の層） -->
+                            <path d="M-34 -150 L34 -150 L34 220 L-34 220 Z" fill="url(#paperG)" stroke="#8b7b55"
+                                stroke-width="1.6" stroke-linejoin="round" />
+                            <ellipse cx="0" cy="220" rx="34" ry="9" fill="#f6edd3" stroke="#8b7b55"
+                                stroke-width="1.6" />
+                            <ellipse cx="0" cy="-150" rx="34" ry="9" fill="#f6edd3" stroke="#8b7b55"
+                                stroke-width="1.6" />
+                            <ellipse cx="0" cy="220" rx="28" ry="7.4" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <ellipse cx="0" cy="220" rx="22" ry="5.8" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <ellipse cx="0" cy="220" rx="16" ry="4.2" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <ellipse cx="0" cy="-150" rx="28" ry="7.4" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <ellipse cx="0" cy="-150" rx="22" ry="5.8" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <ellipse cx="0" cy="-150" rx="16" ry="4.2" fill="none" stroke="#b9a577" stroke-width="1" />
+                            <!-- ひも -->
+                            <g fill="none" stroke-linecap="round">
+                                <path d="M-36 34 C-12 50 20 50 38 30" stroke="#b39458" stroke-width="7" />
+                                <path d="M-36 34 C-12 50 20 50 38 30" stroke="#ecd6a2" stroke-width="4" />
+                                <path d="M-34 50 C-10 66 18 64 36 52" stroke="#b39458" stroke-width="7" />
+                                <path d="M-34 50 C-10 66 18 64 36 52" stroke="#ecd6a2" stroke-width="4" />
+                            </g>
+                            <!-- 軸：巻物の中心に刺さって、上下に突き出している -->
+                            <ellipse cx="0" cy="-150" rx="11" ry="3.6" fill="#8d6a35" opacity=".55" />
+                            <rect x="-9" y="-178" width="18" height="28" fill="url(#rodG)" stroke="#7d5220"
+                                stroke-width="1.6" />
+                            <rect x="-9" y="222" width="18" height="38" fill="url(#rodG)" stroke="#7d5220"
+                                stroke-width="1.6" />
+                            <ellipse cx="0" cy="260" rx="9" ry="3.2" fill="#d9a35b" stroke="#7d5220"
+                                stroke-width="1.6" />
+                            <ellipse cx="0" cy="222" rx="11" ry="3.6" fill="#8d6a35" opacity=".45" />
+                            <!-- 題箋（軸の先の、飛び出している木の札） -->
+                            <path
+                                d="M-40 -280 L-6 -280 L0 -267 L6 -280 L40 -280 Q50 -280 50 -270 L47 -180 Q47 -170 37 -170 L-37 -170 Q-47 -170 -47 -180 L-50 -270 Q-50 -280 -40 -280 Z"
+                                fill="url(#woodG)" stroke="#7d5220" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M-34 -260 V-185 M-8 -255 V-180 M30 -261 V-183 M42 -255 V-190" stroke="#b97d36"
+                                stroke-width="1.2" opacity=".55" fill="none" />
+                        </g>
+
+                        <!-- ラベル -->
+                        <g font-family="'Yu Gothic Medium','游ゴシック Medium',YuGothic,sans-serif" font-size="20"
+                            font-weight="800" text-anchor="middle">
+                            <line x1="270" y1="80" x2="153.1" y2="70.2" stroke="#e0661f" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <circle cx="153.1" cy="70.2" r="6" fill="#e0661f" stroke="#fff" stroke-width="2" />
+                            <rect x="270" y="61" width="160" height="38" rx="19" fill="#e0661f" />
+                            <text x="350.0" y="87" fill="#fff">題箋（見出し）</text>
+                            <line x1="300" y1="300" x2="227.6" y2="402.3" stroke="#2b4fa3" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <circle cx="227.6" cy="402.3" r="6" fill="#2b4fa3" stroke="#fff" stroke-width="2" />
+                            <rect x="300" y="281" width="90" height="38" rx="19" fill="#2b4fa3" />
+                            <text x="345.0" y="307" fill="#fff">巻物</text>
+                            <line x1="300" y1="510" x2="227.9" y2="534.7" stroke="#8a5a22" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <circle cx="227.9" cy="534.7" r="6" fill="#8a5a22" stroke="#fff" stroke-width="2" />
+                            <rect x="300" y="491" width="70" height="38" rx="19" fill="#8a5a22" />
+                            <text x="335.0" y="517" fill="#fff">軸</text>
+                        </g>
+                    </svg>
+                    <figcaption>使われていたときのイメージ</figcaption>
+                </figure>
+                <aside class="point"><b>ワンポイント</b>
+                    <p>「<ruby>題箋<rt>だいせん</rt></ruby>」は、巻物の見出し（タイトル）のこと。この木簡は、その見出しの部分です。<br>現代で言うと、本の<ruby>背表紙<rt>せびょうし
+                            </rt>
+                        </ruby>に書いてあるタイトルのようなものです。</p>
+                </aside>
+            </section>
+
+            <section class="card">
+                <h2>出土した場所</h2>
+                <p>古代のまち並みの幹線道路「<mark>東西大路</mark>」に面した<ruby>邸宅跡<rt>ていたくあと</rt></ruby>で、<ruby>多賀城政庁正殿<rt>たがじょうせいちょうせいでん</rt>
+                    </ruby>に<ruby>匹敵<rt>ひってき</rt></ruby>する<mark>大型建物</mark>が見つかりました。この木簡は、その<mark><ruby>柱穴<rt>ちゅうけつ
+                            </rt></ruby></mark>から出土しています。
+                </p>
+                <figure class="map" id="map" tabindex="-1">
+                    <iframe title="山王遺跡千刈田地区の地図"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=140.9650%2C38.2920%2C141.0000%2C38.3140&amp;layer=mapnik&amp;marker=38.29967%2C140.97887"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <figcaption>ピンが出土した場所（<ruby>山王遺跡<rt>さんのういせき</rt></ruby><ruby>千刈田<rt>ちかりだ</rt>
+                            </ruby>地区）です。<ruby>多賀城跡<rt>たがじょうあと</rt></ruby>の<ruby>政庁<rt>せいちょう</rt>
+                            </ruby>から、南西へ約1kmのところにあります。<br>住所：〒985-0852 宮城県多賀城市山王千刈田<br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%9F%8E%E7%9C%8C%E5%A4%9A%E8%B3%80%E5%9F%8E%E5%B8%82%E5%B1%B1%E7%8E%8B%E5%8D%83%E5%88%88%E7%94%B0"
+                            target="_blank" rel="noopener">大きな地図で見る</a>　地図：© OpenStreetMap contributors
+                    </figcaption>
+                </figure>
+                <aside class="point"><b>ワンポイント</b>
+                    <p><ruby>柱穴<rt>ちゅうけつ</rt></ruby>は、建物の柱を立てるために<ruby>掘<rt>ほ</rt></ruby>った穴のこと。木簡はその穴の中から見つかりました。</p>
+                </aside>
+            </section>
+
+            <section class="card">
+                <h2>何が書かれていたのか</h2>
+                <p class="lead">表裏に「<mark><ruby>右大臣殿餞馬収文<rt>うだいじんどのせんばしゅうもん</rt></ruby></mark>」と記されています。<br>
+                    「<ruby>右大臣<rt>うだいじん</rt></ruby>どのへの<ruby>駿馬<rt></rt></ruby>の<ruby>受取状<rt>うけとりじょう</rt>
+                        </ruby>（<ruby>収文<rt>しゅうもん</rt></ruby>）」という意味のタイトルです。</p>
+                <p>このころの<mark><ruby>按察使<rt>あぜち</rt>
+                            </ruby></mark>は、東北地方をまとめる高い役職で、都にいたまま務めていました。その按察使が<mark>右大臣</mark>に<ruby>昇進<rt>しょうしん</rt>
+                        </ruby>すると、按察使をやめることになります。按察使は<ruby>陸奥国<rt>むつのくに</rt></ruby>を任地とする役職だったので、これは陸奥国を<ruby>離<rt>はな
+                        </rt></ruby>れることと見なされ、<ruby>陸奥守<rt>むつのかみ</rt></ruby>が、お別れの贈り物（<ruby>餞別<rt>せんべつ</rt>
+                        </ruby>）として<mark>すぐれた馬（<ruby>駿馬<rt>しゅんめ</rt></ruby>）</mark>を<ruby>贈<rt>おく</rt>
+                        </ruby>ったと考えられています。この<ruby>題箋軸<rt>だいせんじく</rt></ruby>は、そのとき右大臣の家から届いた<mark>受取状（<ruby>収文<rt>しゅうもん
+                            </rt></ruby>）</mark>などの一連の文書を巻いていた<ruby>軸<rt>じく</rt></ruby>だと考えられています。
+                </p>
+                <aside class="point"><b>ワンポイント</b>
+                    <p>「<ruby>餞別<rt>せんべつ</rt></ruby>」は、旅立つ人や、別れる人に応援する気持ちをこめておくる贈り物のこと。
+                        「<ruby>駿馬<rt>しゅんめ</rt></ruby>」は、すぐれた馬のこと。東北地方は日本有数の馬の産地で、馬はとても大切な贈り物でした。<br>「<ruby>収文<rt>しゅうもん
+                            </rt></ruby>」は、物を受け取ったことを知らせる受取状のことです。</p>
+                </aside>
+            </section>
+
+            <section class="card">
+                <h2><ruby>遺跡<rt>いせき</rt></ruby>の意味</h2>
+                <p>木簡の内容から、<ruby>山王遺跡<rt>さんのういせき</rt></ruby><ruby>千刈田<rt>ちかりだ</rt></ruby>地区は<ruby>陸奥国<rt>むつのくに</rt></ruby>の<ruby>長官<rt>ちょうかん</rt>の<ruby>邸宅跡<rt>ていたくあと</rt></ruby>と推定されました。<mark>全国で初めての<ruby>国守館跡<rt>くにのかみのたちあと</rt>
+                        </ruby></mark>として、<ruby>特別史跡<rt>とくべつしせき</rt></ruby><ruby>多賀城跡附寺跡<rt>たがじょうあとつけたりてらあと</rt>
+                        </ruby>に追加指定されています。</p>
+                                <figure class="diagram scene">
+                    <img src="sannouiseki.jpg" alt="国守館のイラスト。大きな屋根の建物の前に、役人たちと2頭の馬がいる様子" width="685" height="479">
+                    <figcaption>当時の国守館のイメージ（イラスト：多賀城市）</figcaption>
+                </figure>
+                <aside class="point"><b>ワンポイント</b>
+                    <p>「<ruby>国守<rt>くにのかみ</rt></ruby>」は、国を治める<ruby>長官<rt>ちょうかん</rt>
+                            </ruby>のこと。<ruby>国守館跡<rt>くにのかみのたちあと</rt></ruby>は、その<ruby>長官<rt>ちょうかん</rt>
+                            </ruby>が<ruby>暮らしていた住まいの<ruby>跡<rt>あと</rt></ruby>です。</p>
+                </aside>
+            </section>
+
+            <div class="pager">
+                <button class="back" data-step="0">‹ 3Dにもどる</button>
+                <button class="next" data-step="2">クイズに<ruby>挑戦<rt>ちょうせん</rt></ruby> ›</button>
+            </div>
+            <footer>平成17年11月1日指定／種別：考古資料</footer>
+        </div>
+
+        <!-- ③ クイズ -->
+        <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="-1" hidden>
+            <section class="card">
+                <h2>クイズ</h2>
+                <div id="quiz-body" tabindex="-1" aria-live="polite"></div>
+            </section>
+
+            <div class="pager">
+                <button class="back" data-step="1">‹ <ruby>説明<rt>せつめい</rt></ruby>にもどる</button>
+            </div>
+            <footer>平成17年11月1日指定／種別：考古資料</footer>
+        </div>
+
+    </main>
+</body>
+
+</html>
